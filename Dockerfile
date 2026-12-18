@@ -1,8 +1,6 @@
 # Base runs as USER authorizer (uid 1000). For SQLite, ensure mounted /data is writable by that user.
-# Pinned to the 2.4.0 release candidate because it is the first published
-# image with the current CLI flag surface (--url, --oauth2-1-strict,
-# --enable-org-discovery, --disable-totp-login/-webauthn-mfa/-email-otp/
-# -sms-otp/-mfa). Re-pin to the stable 2.4.0 tag once it ships.
+# Pinned to an exact Authorizer release; bumped to each new release. Check
+# `./authorizer --help` on this tag for the flags it accepts.
 FROM quay.io/authorizer/authorizer:2.5.3
 # Override so CMD runs in a shell and env vars (e.g. for Railway) are expanded. See base image comment.
 # Use exec-form CMD with a single string so /bin/sh -c gets one argument; shell-form CMD can be split and drop into a shell.
