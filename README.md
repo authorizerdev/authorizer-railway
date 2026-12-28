@@ -34,6 +34,10 @@ Authorizer v2 requires the following variables. Configure them in Railway's envi
 
 These are mapped to CLI flags at startup.
 
+On startup the container waits up to 60 seconds for a PostgreSQL `DATABASE_URL`
+to accept connections, because Railway starts the database and Authorizer at the
+same time. Set `DB_WAIT_TIMEOUT` (seconds) to change this, or `0` to skip it.
+
 ### Upgrading to 2.4.0
 
 `ENABLE_EMAIL_VERIFICATION=true` with no SMTP configured is now a **fatal boot
