@@ -2,12 +2,13 @@
 # Pinned to an exact Authorizer release; bumped to each new release. Check
 # `./authorizer --help` on this tag for the flags it accepts.
 FROM quay.io/authorizer/authorizer:2.5.4
+COPY wait-for-db.sh ./
 # Override so CMD runs in a shell and env vars (e.g. for Railway) are expanded. See base image comment.
 # Use exec-form CMD with a single string so /bin/sh -c gets one argument; shell-form CMD can be split and drop into a shell.
 ENTRYPOINT ["/bin/sh", "-c"]
 # Single CMD string so the whole command is run by sh -c (not just "./authorizer").
 # Backslash-newline inside the string lets sh treat this as one command across lines.
-CMD ["exec ./authorizer \\\n\
+CMD [". ./wait-for-db.sh; exec ./authorizer \\\n\
   --database-type=\"${DATABASE_TYPE:-postgres}\" \\\n\
   --database-url=\"${DATABASE_URL}\" \\\n\
   --client-id=\"${CLIENT_ID}\" \\\n\
