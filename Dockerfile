@@ -1,7 +1,7 @@
 # Base runs as USER authorizer (uid 1000). For SQLite, ensure mounted /data is writable by that user.
 # Pinned to an exact Authorizer release; bumped to each new release. Check
 # `./authorizer --help` on this tag for the flags it accepts.
-FROM quay.io/authorizer/authorizer:2.5.3
+FROM quay.io/authorizer/authorizer:2.5.4
 # Override so CMD runs in a shell and env vars (e.g. for Railway) are expanded. See base image comment.
 # Use exec-form CMD with a single string so /bin/sh -c gets one argument; shell-form CMD can be split and drop into a shell.
 ENTRYPOINT ["/bin/sh", "-c"]
